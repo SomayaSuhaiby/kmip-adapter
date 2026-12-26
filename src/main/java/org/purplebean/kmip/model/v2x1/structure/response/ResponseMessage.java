@@ -24,7 +24,6 @@ import org.purplebean.kmip.api.response.ResponseMessageStructure;
  * KMIP ResponseMessage response structure.
  */
 @Data
-@Builder(toBuilder = true)
 public class ResponseMessage implements ResponseMessageStructure {
 
   private static final Set<KmipSpec> supportedVersions =
@@ -44,18 +43,16 @@ public class ResponseMessage implements ResponseMessageStructure {
   private final ResponseHeaderStructure responseHeader;
 
   @NonNull
-  @Singular
   private final List<ResponseBatchItemStructure> responseBatchItems;
 
   @NonNull
-  @Singular
   private final List<Exception> responseBatchItemErrors;
 
-  @Builder
+  @Builder(toBuilder = true)
   private ResponseMessage(
       @NonNull ResponseHeaderStructure responseHeader,
-      List<ResponseBatchItemStructure> responseBatchItems,
-      List<Exception> responseBatchItemErrors
+      @Singular List<ResponseBatchItemStructure> responseBatchItems,
+      @Singular List<Exception> responseBatchItemErrors
   ) {
     this.responseHeader = responseHeader;
     this.responseBatchItems =
