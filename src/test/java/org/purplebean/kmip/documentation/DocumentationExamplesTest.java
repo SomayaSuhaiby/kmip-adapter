@@ -153,7 +153,6 @@ class DocumentationExamplesTest {
     RequestMessage message = RequestMessage.builder()
         .requestHeader(header)
         .requestBatchItem(item)
-        .requestBatchItemError(new Exception("placeholder"))
         .build();
 
     var json = KmipCodecManager.createJsonMapper();
@@ -201,7 +200,6 @@ class DocumentationExamplesTest {
     var responseMessage = ResponseMessage.builder()
             .responseHeader(header)
             .responseBatchItem(responseBatchItem)
-            .responseBatchItemError(new Exception("placeholder"))
             .build();
 
     assertThat(responseBatchItem.getOperation())
@@ -308,7 +306,6 @@ class DocumentationExamplesTest {
     var responseMessage = ResponseMessage.builder()
             .responseHeader(header)
             .responseBatchItem(batchItem)
-            .responseBatchItemError(new Exception("placeholder"))
             .build();
 
     assertThat(batchItem.getOperation())

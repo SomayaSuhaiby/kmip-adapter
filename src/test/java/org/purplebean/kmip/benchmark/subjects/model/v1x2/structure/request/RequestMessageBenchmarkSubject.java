@@ -45,7 +45,6 @@ public class RequestMessageBenchmarkSubject extends KmipBenchmarkSubject<Request
         .builder()
         .requestHeader(header)
         .requestBatchItem(item)
-        .requestBatchItemError(null)
         .build();
     initialize(subject, RequestMessage.class);
     KmipContext.clear();
@@ -53,6 +52,6 @@ public class RequestMessageBenchmarkSubject extends KmipBenchmarkSubject<Request
 
   @Override
   public String name() {
-    return "RequestMessage";
+    return "v1x2.structure.request.RequestMessage";
   }
 }

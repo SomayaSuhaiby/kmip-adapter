@@ -44,7 +44,6 @@ public class ResponseMessageBenchmarkSubject extends KmipBenchmarkSubject<Respon
             .operation(Operation.of(Operation.Standard.CREATE))
             .resultStatus(ResultStatus.of(ResultStatus.Standard.SUCCESS))
             .build())
-        .responseBatchItemError(null)
         .build();
     initialize(subject, ResponseMessage.class);
     KmipContext.clear();
@@ -52,6 +51,6 @@ public class ResponseMessageBenchmarkSubject extends KmipBenchmarkSubject<Respon
 
   @Override
   public String name() {
-    return "ResponseMessage";
+    return "v1x2.structure.response.ResponseMessage";
   }
 }
