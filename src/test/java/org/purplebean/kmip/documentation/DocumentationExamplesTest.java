@@ -3,6 +3,7 @@ package org.purplebean.kmip.documentation;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.HexFormat;
@@ -35,8 +36,6 @@ import org.purplebean.kmip.model.v2x1.structure.response.ResponseBatchItem;
 import org.purplebean.kmip.model.v2x1.structure.response.ResponseHeader;
 import org.purplebean.kmip.model.v2x1.structure.response.ResponseMessage;
 import org.purplebean.kmip.model.v2x1.structure.response.payload.CreateOpResponsePayload;
-
-import com.fasterxml.jackson.core.JsonProcessingException;
 
 /**
  * Executes the code samples shown in {@code README.md} and {@code docs/guides/examples.md}, so the
@@ -174,7 +173,6 @@ class DocumentationExamplesTest {
         .isEqualTo(bytes);
   }
 
-
   @Test
   public void successMessage() throws JsonProcessingException {
 
@@ -213,7 +211,8 @@ class DocumentationExamplesTest {
     String jsonText = mapper.writerWithDefaultPrettyPrinter()
             .writeValueAsString(responseMessage);
 
-    String expectedJson = """
+    String expectedJson =
+            """
             {
               "tag" : "ResponseMessage",
               "type" : "Structure",
@@ -319,7 +318,8 @@ class DocumentationExamplesTest {
     String jsonText = mapper.writerWithDefaultPrettyPrinter()
             .writeValueAsString(responseMessage);
 
-    String expectedJson = """
+    String expectedJson =
+            """
             {
               "tag" : "ResponseMessage",
               "type" : "Structure",
